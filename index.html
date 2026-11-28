@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GELOSEA Secondary 3 – National Round Quiz</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f2fb;--card:#fff;--tx:#1f1b2e;--mu:#4b4560;--pr:#7c3aed;--pr2:#a855f7;--bd:#e3dcf3;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--sel:#ede9fe}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121f;--card:#1f1b2e;--tx:#f1eefb;--mu:#a49dbb;--pr:#a78bfa;--pr2:#c084fc;--bd:#383152;--ok:#4ade80;--okb:#12301f;--no:#f87171;--nob:#3a1717;--sel:#2e2650}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-size:calc(var(--fs,18)*1px);line-height:1.7;font-family:Verdana,Tahoma,"Segoe UI",system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--tx);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.sl{margin-left:auto;font-style:normal;font-weight:700;font-size:.8em;color:var(--pr)}.bd{display:inline-block;font-size:.75em;font-weight:700;padding:2px 10px;border-radius:20px;margin-right:6px;vertical-align:middle}.bd.g{background:var(--okb);color:var(--ok);border:2px solid var(--ok)}.bd.r{background:var(--nob);color:var(--no);border:2px solid var(--no)}.wrap{max-width:820px;margin:0 auto;padding:16px 16px 90px}.zm{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5}.zm button{width:52px;height:52px;border-radius:50%;border:2px solid var(--pr);background:var(--card);color:var(--pr);font-size:18px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+header{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px}
+header h1{margin:0;font-size:1.3em}header p{margin:2px 0 0;opacity:.95;font-size:.9em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.btn{background:#5b21b6;color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:700;font-size:1em}
+.btn.ghost{background:transparent;color:var(--pr);border:2px solid var(--pr)}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=text]{width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:10px 0 14px}
+.top{display:flex;justify-content:space-between;font-size:.85em;color:var(--tx);margin-bottom:8px}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pr2));transition:width .3s}
+.tag{display:inline-block;background:var(--sel);color:var(--pr);border-radius:20px;padding:4px 14px;font-size:.8em;font-weight:700}
+.pass{background:var(--bg);border-left:6px solid var(--pr2);border-radius:12px;padding:14px 18px;margin:14px 0;font-size:1em;line-height:2;white-space:pre-line}
+.pass summary{cursor:pointer;font-weight:700;color:var(--pr)}
+.q{font-size:1.25em;font-weight:700;margin:18px 0;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0;transition:.15s}
+.opt:hover{border-color:var(--pr2)}.opt.on{border-color:var(--pr);background:var(--sel)}
+.opt b{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-size:1em}
+.o0 b{background:#b91c1c;color:#fff}.o1 b{background:#1d4ed8;color:#fff}.o2 b{background:#15803d;color:#fff}.o3 b{background:#b45309;color:#fff}.opt.on{box-shadow:0 0 0 3px var(--pr)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dot{width:44px;height:44px;border-radius:9px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:.8em;font-weight:700}
+.dot.done{background:var(--okb);border-color:var(--ok);color:var(--ok);text-decoration:underline}.dot.cur{background:#5b21b6;color:#fff;border-color:#5b21b6}
+.ring{width:170px;height:170px;border-radius:50%;margin:8px auto;display:grid;place-items:center}
+.ring div{width:130px;height:130px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring strong{font-size:34px;line-height:1}.ring span{font-size:13px;color:var(--mu)}
+.c{text-align:center}.sec{display:grid;grid-template-columns:200px 1fr 64px;gap:10px;align-items:center;font-size:.85em;margin:10px 0}
+.filters{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.f{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 18px;font-size:.9em}.f.on{background:#5b21b6;color:#fff;border-color:#5b21b6}
+.rv{border-left:6px solid;border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card);border-color:var(--bd);border-top:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.rv.ok{border-left-color:var(--ok)}.rv.no{border-left-color:var(--no)}
+.rv h4{margin:0 0 8px;font-size:1.05em;line-height:1.5}.ans{padding:8px 12px;border-radius:10px;margin:6px 0;font-size:1em}
+.ans.g{background:var(--okb);color:var(--ok)}.ans.r{background:var(--nob);color:var(--no)}
+.ex{margin-top:10px;font-size:.95em;color:var(--tx);background:var(--sel);border-radius:10px;padding:8px 12px}.hide{display:none}
+@media(max-width:520px){.sec{grid-template-columns:130px 1fr 56px}}
+:root{--bg:#f1f5f9;--tx:#0f172a;--mu:#475569;--bd:#d3dbe6;--pr:#1d4ed8;--pr2:#3b82f6;--sel:#e0e9ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#cbd5e1;--bd:#334155;--pr:#93b4ff;--pr2:#60a5fa;--sel:#1e2a4d}}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0f2a5c,#1d4ed8);border-radius:14px;border-bottom:5px solid #f59e0b}
+.card{border-radius:14px;box-shadow:0 1px 4px rgba(15,23,42,.1)}
+.btn{background:#1e3a8a}.f.on,.dot.cur{background:#1e3a8a;border-color:#1e3a8a}
+.opt{border-radius:12px}.opt b{border-radius:8px}.pass{border-left-color:var(--pr)}
+.pi{display:block;max-width:100%;max-height:300px;border-radius:12px;margin:10px auto}
+.q{letter-spacing:.1px}
+textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin-top:6px}.dot{width:auto;min-width:44px;padding:0 8px}
+</style></head><body><div class="wrap" id="app"></div><div class="zm"><button aria-label="Smaller text" onclick="zoom(-2)">A−</button><button aria-label="Bigger text" onclick="zoom(2)">A+</button></div>
+<script>
+const SEC=["Reading Comprehension","Analogy","Vocabulary & Spelling","Grammar & Usage"];
+const P1={l:"Read the passage",t:"Phelps, the Clockmaker",x:"Adrian ducked into the dusty old clock shop to escape the storm. The brass sign read: “Phelps, the Clockmaker.”\n\nInside, hundreds of clocks ticked together, their rhythm pulsing like a giant heartbeat.\n\nBehind the counter stood Phelps, a man well into his eighties, with eyes sharp as glass and hands that never trembled. “Most who enter are in a hurry,” he said, smiling faintly. “But you, you look lost.”\n\n“I’m just waiting for the rain to stop,” Adrian replied.\n\n“Rain stops,” Phelps said softly. “Time doesn’t. Remember, time is a gift, not a burden.”\n\nAdrian’s eyes drifted to a strange, glowing clock high on a shelf. “What’s that one?”\n\n“That is the Hourglass Clock,” Phelps explained. “It slows when someone faces a choice that could shape their life. Time itself waits for honesty.”\n\nAdrian’s chest tightened. He thought of his father’s demand that he joins the family business, though his own dream was to study music. As the thought filled him, the Hourglass Clock slowed almost to a standstill.\n\n“The right choice,” Phelps murmured, “is not the one that pleases everyone. It is the one you can live with when you’re old and gray.”\n\nWhen the rain ended, Adrian stepped outside, his heart heavy yet lighter than before. Somewhere inside, a decision had begun to form."};
+const S=(w,x)=>({l:"Read the sentence",t:w,x});
+const S21=S("sangfroid","The general’s calm acceptance of defeat revealed a rare <u>sangfroid</u>, even in the face of humiliation.");
+const S22=S("lachrymose","Her <u>lachrymose</u> performance in the play, though dramatic, struck some critics as excessive and insincere.");
+const S23=S("quixotic","The scientist’s theory was dismissed at first as <u>quixotic</u>, but years later it revolutionized the field.");
+const S24=S("arcana","The ancient text was so filled with <u>arcana</u> that even scholars struggled to decipher its symbols.");
+const S25=S("picayune","Though seemingly trivial, the debate about punctuation escalated into a <u>picayune</u> quarrel that consumed the entire class.");
+const A="Which statement best describes the relationship in this analogy? ";
+const Q=[
+[0,P1,"Why did Adrian enter Phelps’s shop?",["To repair a broken watch","To escape the rain","To buy the glowing clock","To meet Phelps"],1,"The first sentence says he ducked in to escape the storm."],
+[0,P1,"What was unique about the Hourglass Clock?",["It rang like a bell","It glowed and slowed during important choices","It was the oldest clock in the shop","It had no hands"],1,"Phelps says it slows when someone faces a choice that could shape their life, and Adrian sees it glowing."],
+[0,P1,"The clocks “ticked together like a giant heartbeat.” What does this simile suggest?",["The shop felt alive","The clocks were broken","The clocks were noisy","Phelps was sick"],0,"A heartbeat belongs to a living thing, so the comparison suggests the shop felt alive."],
+[0,P1,"What do Phelps’s words show about him?",["He is bitter about the past","He believes time is precious","He dislikes young people","He is careless about choices"],1,"He calls time “a gift” and warns Adrian not to waste it, so he values time."],
+[0,P1,"What figure of speech is used in “Time is a gift, not a burden”?",["Simile","Metaphor","Hyperbole","Personification"],1,"Time is described as being a gift without using “like” or “as”, which is a metaphor."],
+[0,P1,"What does Phelps mean by: “The right choice is not the one that pleases everyone, but the one you can live with”?",["Always follow your dreams no matter what","Choose what feels right for you, not just others","Avoid making choices to prevent mistakes","Please others before yourself"],1,"He means a good decision is one you can accept when you are older, even if some people are not pleased."],
+[0,P1,"Why did the Hourglass Clock nearly stop when Adrian thought about his future?",["Because he was indecisive","Because Phelps touched it","Because it was broken","Because rain affects clocks"],0,"The clock slows when someone faces a life-shaping choice. Adrian is torn between his father’s wish and his dream."],
+[0,P1,"What is Adrian most likely to do after leaving the shop?",["Forget about the clock","Work in his father’s store","Choose to study music","Buy the glowing clock"],2,"“A decision had begun to form”, and Phelps’s advice supports following his own dream of studying music."],
+[0,P1,"Why might Phelps’s “sharp eyes” have made Adrian uneasy?",["They were frightening","They seemed to read his thoughts","They looked angry","They were glowing"],1,"Phelps says Adrian looks lost, as if he sees what Adrian is feeling."],
+[0,P1,"According to the story, what is the main purpose of the Hourglass Clock?",["To tell the future directly","To slow down during important life choices","To fix people’s problems automatically","To stop time completely"],1,"The clock slows during important choices and gives time to be honest with yourself."],
+[1,0,"Ephemeral : Lasting :: Perennial : _____",["Short-lived","Eternal","Forever","Temporary"],0,"Ephemeral and lasting are opposites, so perennial (lasting) needs its opposite. (Debatable: “Temporary” is also close. No official key was provided.)"],
+[1,0,"Loquacious : Talkative :: Taciturn : _____",["Silent","Friendly","Noisy","Energetic"],0,"Loquacious means talkative. Taciturn means saying very little, so silent is the closest."],
+[1,0,"Ubiquitous : Everywhere :: Evanescent : _____",["Nowhere","Lasting forever","Fleeting","Rare"],2,"Ubiquitous means found everywhere. Evanescent means quickly fading, so fleeting."],
+[1,0,"Magnanimous : Generous :: Vindictive : _____",["Forgiving","Vengeful","Proud","Fearful"],1,"Magnanimous means generous. Vindictive means wanting revenge, which is vengeful."],
+[1,0,"Prosaic : Ordinary :: Sublime : _____",["Boring","Elevated","Tangible","Mundane"],1,"Prosaic means ordinary. Sublime means of very high quality, which is elevated."],
+[1,0,A+"Metonymy : Substitution :: Synecdoche : Part-for-whole",["Each pair identifies a literary device with its historical origin.","Each pair links a figure of speech to its inventor.","Each pair links a rhetorical device to its defining mechanism.","Each pair describes a paradox."],2,"Metonymy works by substitution, and synecdoche by letting a part stand for the whole. Each term is paired with how it works."],
+[1,0,A+"Denotation : Literal :: Connotation : Associative",["Each pair links a linguistic term to the type of meaning it describes.","Each pair links a word to its etymology.","Each pair shows opposites.","Each pair links a medium to its message."],0,"Denotation is literal meaning, and connotation is the associations a word carries."],
+[1,0,A+"Catharsis : Emotional release :: Epiphany : Sudden insight",["Each pair links an author to a literary school.","Each pair connects a narrative device to its rhyme or meter.","Each pair shows tool to user.","Each pair links a literary/psychological concept to its primary effect on an audience or character."],3,"Catharsis produces emotional release, and an epiphany produces sudden insight. Each concept is paired with its effect."],
+[1,0,A+"Polemic : Controversial argument :: Panegyric : Formal praise",["Each pair links a poem to its rhyme scheme.","Each pair links a rhetorical mode to its typical purpose or stance.","Each pair shows antonyms.","Each pair links a dialect to its register."],1,"A polemic attacks or argues a controversial point, and a panegyric praises. Each mode is paired with its stance."],
+[1,0,A+"Colloquial : Informal :: Arcane : Esoteric",["Each pair contrasts everyday vs. elevated vocabulary.","Each pair links a word to its opposite meaning.","Each pair links a dialect to its geographic origin.","Each pair links a register label to a near-synonym describing that register; both pairs show levels of language (common vs. specialized)."],3,"Both pairs match a label with a near-synonym, and they show everyday language (colloquial) versus specialized language (arcane)."],
+[2,S21,"What does the underlined word “sangfroid” mean in this sentence?",["Bitterness","Anger","Composure","Coldness"],2,"Sangfroid is calmness under pressure. The general stays calm despite defeat."],
+[2,S22,"What does the underlined word “lachrymose” mean in this sentence?",["Joyful","Energetic","Tearful","Violent"],2,"Lachrymose means tearful, and a tearful, over-the-top performance can seem insincere."],
+[2,S23,"What does the underlined word “quixotic” mean in this sentence?",["Foolishly idealistic","Practical","Ambitious","Rigorous"],0,"Quixotic (from Don Quixote) describes idealistic ideas that seem impractical, which is why the theory was dismissed."],
+[2,S24,"What does the underlined word “arcana” mean in this sentence?",["Rules","Weapons","Stories","Secrets"],3,"Arcana are hidden or mysterious knowledge, which is why scholars struggled to decipher them."],
+[2,S25,"What does the underlined word “picayune” mean in this sentence?",["Petty","Logical","Important","Urgent"],0,"Picayune means petty or trivial. The quarrel was over something small."],
+[2,0,"The philosopher’s argument was so _____ that only a handful of scholars could fully grasp its implications.",["Obvious","Esoteric","Superficial","Transparent"],1,"Esoteric ideas are understood only by a small, specialized group."],
+[2,0,"The board’s decision to implement _____ measures caused widespread dissent among employees, who felt the rules were excessively harsh.",["Lenient","Harsh","Ambiguous","Minor"],1,"The employees found the rules excessively harsh, so “harsh” fits."],
+[2,0,"The journalist’s report highlighted the _____ of social media in contemporary life, demonstrating how it permeates nearly every aspect of society.",["Rarity","Omnipresence","Absence","Scarcity"],1,"Omnipresence means being present everywhere, matching “permeates nearly every aspect”."],
+[2,0,"Her unwavering _____ in facing relentless criticism earned her the respect of both peers and mentors.",["Fortitude","Fortitood","Foritude","Forttitude"],0,"Fortitude (courage in hard times) is spelled f-o-r-t-i-t-u-d-e."],
+[2,0,"The lawyer’s _____ allowed her to detect inconsistencies in the witness’s testimony that others had overlooked.",["Perspicacity","Perspikacity","Perspicasee","Perspicasity"],0,"Perspicacity (sharp insight) is spelled p-e-r-s-p-i-c-a-c-i-t-y."],
+[3,0,"The mosaic of human memory, stitched together from fleeting impressions and enduring recollections, _____ patterns that, though obscure, _____ the architecture of identity.",["conceal / reveal","conceal / reveals","conceals / reveal","conceals / reveals"],2,"“Mosaic” is singular, so “conceals”. “Patterns” is plural, so “reveal”."],
+[3,0,"Neither the tremor of doubt nor the gleam of certainty _____ the resolve of those who, guided by intuition, _____ uncharted intellectual terrain.",["fracture / navigate","fractures / navigate","fracture / navigates","fractures / navigates"],1,"With neither…nor, the verb agrees with the nearer subject (“gleam”, singular), so “fractures”. “Those” is plural, so “navigate”."],
+[3,0,"The spectrum of philosophies, ranging from the pragmatic to the abstract, _____ conventional wisdom while simultaneously _____ hidden pathways of thought.",["challenge / illuminate","challenges / illuminate","challenge / illuminates","challenges / illuminates"],3,"The subject is “spectrum” (singular), so “challenges”. The same subject takes “illuminates”."],
+[3,0,"Identify the sentence with correct subject-verb agreement:",["The bouquet of flowers on the table brighten the entire room.","The bouquet of flowers on the table brightens the entire room.","The bouquets of flower on the table brightens the entire room.","The bouquets of flowers on the table brightens the entire room."],1,"The subject is “bouquet” (singular), so “brightens”. “Of flowers” does not change the subject."],
+[3,0,"Correct the sentence for proper subject-verb agreement: Each of the proposals _____ carefully evaluated before being submitted to the board.",["is","are","have been","Were"],0,"“Each” is singular, so “is” is the only singular option. (“Was” would also be natural, but it is not offered.)"],
+[3,0,"Choose the correct usage of the participle: The _____ explanation of the scientific phenomenon captivated the students, who had never encountered such a concept before.",["enlightens","enlightened","enlighten","enlightening"],3,"The explanation causes the enlightenment, so the present participle “enlightening” is used."],
+[3,0,"Correct the error in the sentence on parallelism and phrase usage: She enjoys hiking, to swim in the lake, and reading novels in her free time.",["She enjoys hiking, to swim in the lake, and to read novels in her free time.","She enjoys hiking, swimming in the lake, and reading novels in her free time.","She enjoys hiking, to swim in the lake, and read novels in her free time.","She enjoys hiking, swimming in the lake, and to read novels in her free time."],1,"All items in the list should be -ing forms: hiking, swimming, reading."],
+[3,0,"Correct the sentence for proper adverb usage: The lecturer explained the complex theorem so _____ that even students new to the topic could fully understand it.",["clear","clearest","clearly","clearer"],2,"An adverb is needed to modify the verb “explained”: “clearly”."],
+[3,0,"Select the correct form of the verb: By the time the experiment concludes, the researchers _____ all necessary data for the report.",["will have collected","will collect","collect","will be collecting"],0,"The future perfect shows an action completed before a future time."],
+[3,0,"Correct the punctuation in the sentence: The committee reached a decision _____ the public remained skeptical about the outcome.",[", nevertheless the public remained skeptical about the outcome","; nevertheless the public remained skeptical about the outcome",", nevertheless, the public remained skeptical about the outcome","; nevertheless, the public remained skeptical about the outcome"],3,"“Nevertheless” is a conjunctive adverb joining two independent clauses: use a semicolon before it and a comma after it."],
+[3,0,"Identify the correct prepositional phrase usage: The scientist published her findings only _____ rigorous peer review, ensuring the study’s validity before acceptance by the journal.",["after","by","through","under"],0,"“Only after” shows the review came first and publication followed."],
+[3,0,"Choose the correctly punctuated sentence:",["While the committee debated the proposal, many members expressed doubts about its feasibility","While the committee debated the proposal many members expressed doubts about its feasibility","While the committee debated the proposal; many members expressed doubts about its feasibility","While the committee debated the proposal: many members expressed doubts about its feasibility"],0,"A comma is needed after an introductory dependent clause."],
+[3,0,"Select the sentence with correct idiomatic expression usage:",["He decided to bite the bullet to confront the inaccuracies in the report","He decided to bite the bullet confronting the inaccuracies in the report","He decided to bite the ball and confront the inaccuracies in the report","He decided to bite the bullet and confront the inaccuracies in the report"],3,"The idiom is “bite the bullet”, followed by “and” and a parallel verb."],
+[3,0,"Correct the error in parallelism: The committee is responsible for reviewing applications, interviewing candidates, and _____.",["selecting the awardees","to select the awardees","how selecting the awardees","selection of awardees"],0,"The list uses -ing forms: reviewing, interviewing, selecting."],
+[3,0,"Choose the correct punctuation in the sentence: The lecture covered three main topics _____ the history of mathematics, contemporary applications, and future innovations.",[";",":","–",","],1,"A colon introduces a list after a complete clause."]
+];
+const L="ABCD",SC=[["#1e3a8a","#2563eb"],["#115e59","#0f766e"],["#9a3412","#c2410c"],["#86198f","#a21caf"]],SCE=["📖","🧩","🔤","✏️"];let st={name:"",i:0,a:Array(Q.length).fill(-1),e:"",t:90*60,tm:null},app=document.getElementById("app");
+function start(){const n=document.getElementById("nm").value.trim();st.name=n||"Student";st.tm=setInterval(()=>{st.t--;const e=document.getElementById("clk");if(e)e.textContent=fmt(st.t);if(st.t<=0)finish()},1000);quiz()}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function home(){app.innerHTML=`<header><h1>GELOSEA – Secondary 3</h1><p>National Round · 45 questions + essay · 90 minutes</p></header>
+<div class="card"><h3 style="margin-top:0">Welcome!</h3><p>Four categories: Reading Comprehension (10), Analogy (10), Vocabulary & Spelling (10) and Grammar & Correct Usage (15), followed by an essay. Pick one answer for each question. You will see your score and a full report with explanations at the end.</p>
+<label for="nm"><b>Your name</b></label><input id="nm" type="text" placeholder="Type your name"><button class="btn" onclick="start()">Start quiz</button></div>`}
+function quiz(){if(st.i>=Q.length)return essay();const q=Q[st.i],done=st.a.filter(x=>x>=0).length;
+app.innerHTML=`<header style="background:linear-gradient(135deg,${SC[q[0]][0]},${SC[q[0]][1]})"><h1>${SEC[q[0]]}</h1><p>${st.name}</p></header>
+<div class="card" style="border-top:6px solid ${SC[q[0]][0]}"><div class="top"><span>Question ${st.i+1} of ${Q.length} · ${done} answered</span><span>Time left: <span id="clk">${fmt(st.t)}</span></span></div>
+<div class="bar"><i style="width:${done/Q.length*100}%"></i></div>
+<div style="margin-top:14px"><span class="tag" style="background:${SC[q[0]][0]};color:#fff">${SEC[q[0]]}</span></div>
+${q[1]?`<details class="pass" open><summary>${q[1].l}: ${q[1].t}</summary>${q[1].i?`<img class="pi" alt="${q[1].a}" src="${q[1].i}">`:""}${q[1].x}</details>`:""}
+<h2 class="q" id="qt" tabindex="-1">${st.i+1}. ${q[2]}</h2>
+${q[3].map((o,k)=>`<button class="opt o${k} ${st.a[st.i]===k?"on":""}" aria-pressed="${st.a[st.i]===k}" onclick="pick(${k})"><b>${L[k]}</b><span>${o}</span>${st.a[st.i]===k?'<em class="sl">Selected</em>':""}</button>`).join("")}
+<div class="nav"><button class="btn ghost" onclick="go(-1)" ${st.i?"":"disabled"}>Back</button>
+${st.i<Q.length?`<button class="btn" onclick="go(1)">Next</button>`:`<button class="btn" onclick="submit()">Submit</button>`}</div></div>
+<div class="card"><b>Jump to question</b> <span style="font-size:.8em">(answered questions are green and underlined)</span><div class="dots">${[...Q,0].map((_,k)=>`<button class="dot ${k===st.i?"cur":(k<Q.length?st.a[k]>=0:!!st.e.trim())?"done":""}" onclick="jump(${k})" aria-label="${k<Q.length?"Question "+(k+1):"Essay"}, ${(k<Q.length?st.a[k]>=0:!!st.e.trim())?"answered":"not answered"}">${k<Q.length?k+1:"Essay"}</button>`).join("")}</div>
+<div class="nav"><span></span><button class="btn" onclick="submit()">Finish & see score</button></div></div>`}
+function pick(k){st.a[st.i]=k;quiz();const o=document.querySelectorAll(".opt")[k];if(o)o.focus()}
+function jump(k){st.i=k;quiz();document.getElementById("qt").focus()}
+function go(d){st.i+=d;quiz();window.scrollTo(0,0);document.getElementById("qt").focus()}
+function submit(){const u=st.a.filter(x=>x<0).length;if(u&&!confirm(u+" question(s) are unanswered. Submit anyway?"))return;finish()}
+function finish(){clearInterval(st.tm);st.f="all";result()}
+function result(){const ok=Q.map((q,i)=>st.a[i]===q[4]),n=ok.filter(Boolean).length,p=Math.round(n/Q.length*100);
+const col=p>=80?"var(--ok)":p>=50?"var(--pr)":"var(--no)",msg=p>=80?"Excellent work!":p>=50?"Good effort! Keep practising":"Keep going — review the explanations below";
+const secs=SEC.map((s,k)=>{const ix=Q.map((q,i)=>q[0]===k?i:-1).filter(i=>i>=0),c=ix.filter(i=>ok[i]).length;return `<div class="sec"><span>${s}</span><div class="bar"><i style="width:${c/ix.length*100}%;background:${SC[k][0]}"></i></div><b>${c}/${ix.length}</b></div>`}).join("");
+const un=st.a.filter(x=>x<0).length;
+app.innerHTML=`<header><h1>Results for ${st.name}</h1><p>GELOSEA Secondary 3 – National Round</p></header>
+<div class="card c"><div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,var(--bd) 0)"><div><strong>${n}/${Q.length}</strong><span>${p}%</span></div></div>
+<h3 style="margin:8px 0">${msg}</h3><p style="color:var(--mu);margin:0">Correct: ${n} · Incorrect: ${Q.length-n-un} · Not answered: ${un}</p></div>
+<div class="card"><b>Score by category</b>${secs}</div>
+<div class="card"><b>Answer report</b><div class="filters">${[["all","All"],["no","Incorrect"],["ok","Correct"]].map(f=>`<button class="f ${st.f===f[0]?"on":""}" aria-pressed="${st.f===f[0]}" onclick="st.f='${f[0]}';result()">${f[1]}</button>`).join("")}</div>
+${Q.map((q,i)=>{if(st.f==="ok"&&!ok[i]||st.f==="no"&&ok[i])return"";const a=st.a[i];
+return `<div class="rv ${ok[i]?"ok":"no"}"><h4><span class="bd ${ok[i]?"g":"r"}">${ok[i]?"Correct":a<0?"Not answered":"Incorrect"}</span> ${i+1}. ${q[2]}</h4>
+${a>=0&&!ok[i]?`<div class="ans r">Your answer: ${L[a]}. ${q[3][a]}</div>`:""}${a<0?`<div class="ans r">Not answered</div>`:""}
+<div class="ans g">Correct answer: ${L[q[4]]}. ${q[3][q[4]]}</div><div class="ex"><b>Explanation:</b> ${q[5]}</div></div>`}).join("")}</div>
+<div class="card" style="border-top:6px solid #b45309"><b>Essay</b><p>Word count: ${wc(st.e)} ${wc(st.e)>=100?"(minimum of 100 reached)":"(below the 100-word minimum)"}. The essay is not included in the score above. Your teacher will mark it.</p><div class="pass">${st.e.trim()?esc(st.e):"No essay submitted."}</div></div><div class="c"><button class="btn" onclick="retry()">Try again</button></div>`;window.scrollTo(0,0)}
+function retry(){st={name:st.name,i:0,a:Array(Q.length).fill(-1),e:"",t:90*60,tm:null};start2()}
+function start2(){st.tm=setInterval(()=>{st.t--;const e=document.getElementById("clk");if(e)e.textContent=fmt(st.t);if(st.t<=0)finish()},1000);quiz()}
+const wc=s=>(s.trim().match(/\S+/g)||[]).length,esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function wcu(){const n=wc(st.e),e=document.getElementById("wc");if(e)e.textContent=n+" words. "+(n>=100?"Minimum reached.":"Write at least 100 words.")}
+function essay(){app.innerHTML=`<header style="background:linear-gradient(135deg,#0f2a5c,#1d4ed8)"><h1>Essay Writing</h1><p>${st.name}</p></header>
+<div class="card" style="border-top:6px solid #b45309"><div class="top"><span>Essay (marked by your teacher, not scored automatically)</span><span>Time left: <span id="clk">${fmt(st.t)}</span></span></div>
+<h2 class="q" id="qt" tabindex="-1">Essay prompt</h2><p>Write an essay of <b>at least 100 words</b> evaluating the impact of influencer culture on young people’s self-image and societal values, with a focus on the values of the youth. In your essay, discuss the benefits of positive role models and educational content provided by social media influencers, as well as the risks posed by unrealistic beauty standards and materialism. Reflect on how society, including educators, parents, and social media platforms, can help create a healthier relationship between young people and influencers. Support your ideas with examples, evidence, or reasoning, and ensure your essay is well-organized, coherent, and critically reflective.</p>
+<div class="pass"><b>You will be graded using these criteria:</b>
+Thesis Statement: clear and compelling; effectively outlines the essay.
+Organization and Structure: well-organized with clear, logical progression and transitions.
+Content and Examples: rich content with multiple, relevant examples.
+Analysis and Reflection: insightful analysis with thoughtful reflection on future impacts.
+Grammar and Mechanics: virtually no errors in grammar, punctuation, or spelling.</div>
+<label for="es"><b>Your essay</b></label><textarea id="es" rows="12" oninput="st.e=this.value;wcu()">${esc(st.e)}</textarea><p id="wc" aria-live="polite"></p>
+<div class="nav"><button class="btn ghost" onclick="go(-1)">Back</button><button class="btn" onclick="submit()">Submit</button></div></div>`;wcu()}
+function zoom(d){const r=document.documentElement,v=Math.min(32,Math.max(16,(+r.style.getPropertyValue("--fs")||18)+d));r.style.setProperty("--fs",v)}
+home();
+</script></body></html>
